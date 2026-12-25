@@ -17,24 +17,19 @@ public partial class LoginPage : ContentPage
         if (string.IsNullOrWhiteSpace(email) ||
             string.IsNullOrWhiteSpace(password))
         {
-            await DisplayAlert("Error", "Enter email and password.", "OK");
+            await DisplayAlertAsync("Error", "Enter email and password.", "OK");
             return;
         }
 
         try
         {
             LoginButton.IsEnabled = false;
-
-            string? userId = await auth.LoginAsync(email, password);
-
-            await DisplayAlert("BIBO LITE",
-                "Login successful!", "OK");
-
+            await auth.LoginAsync(email, password);
             await Navigation.PushAsync(new HomePage());
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Login failed", ex.Message, "OK");
+            await DisplayAlertAsync("Login failed", ex.Message, "OK");
         }
         finally
         {
