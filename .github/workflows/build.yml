@@ -25,5 +25,12 @@ jobs:
       - name: Restore
         run: dotnet restore BiboLite.csproj
 
-      - name: Build Android
-        run: dotnet publish BiboLite.csproj -f net10.0-android -c Release
+      - name: Build Android APK
+        run: dotnet publish BiboLite.csproj -f net10.0-android -c Release -p:AndroidPackageFormats=apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BIBO-LITE-APK
+          path: "**/*.apk"
+          if-no-files-found: error
