@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="BiboLite.LoginPage"
+    Title="BIBO LITE"
+    BackgroundColor="#F2F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="18"
+            VerticalOptions="Center">
+
+            <Label
+                Text="BIBO LITE"
+                FontSize="36"
+                FontAttributes="Bold"
+                TextColor="#1877F2"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Connect with friends and family"
+                FontSize="16"
+                TextColor="Gray"
+                HorizontalOptions="Center" />
+
+            <Entry
+                x:Name="EmailEntry"
+                Placeholder="Email address"
+                Keyboard="Email"
+                BackgroundColor="White"
+                TextColor="Black" />
+
+            <Entry
+                x:Name="PasswordEntry"
+                Placeholder="Password"
+                IsPassword="True"
+                BackgroundColor="White"
+                TextColor="Black" />
+
+            <Button
+                Text="LOG IN"
+                BackgroundColor="#1877F2"
+                TextColor="White"
+                CornerRadius="10"
+                Clicked="OnLoginClicked" />
+
+            <Button
+                Text="CREATE NEW ACCOUNT"
+                BackgroundColor="#42B72A"
+                TextColor="White"
+                CornerRadius="10"
+                Clicked="OnRegisterClicked" />
+
+            <Label
+                Text="Welcome to BIBO LITE"
+                TextColor="Gray"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
