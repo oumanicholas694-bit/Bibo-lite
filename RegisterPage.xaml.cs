@@ -1,4 +1,3 @@
-
 namespace BiboLite;
 
 public partial class RegisterPage : ContentPage
@@ -10,8 +9,7 @@ public partial class RegisterPage : ContentPage
         InitializeComponent();
     }
 
-    private async void OnCreateAccountClicked(
-        object sender, EventArgs e)
+    private async void OnCreateAccountClicked(object sender, EventArgs e)
     {
         string name = NameEntry.Text?.Trim() ?? "";
         string email = EmailEntry.Text?.Trim() ?? "";
@@ -21,13 +19,13 @@ public partial class RegisterPage : ContentPage
             string.IsNullOrWhiteSpace(email) ||
             string.IsNullOrWhiteSpace(password))
         {
-            await DisplayAlert("Error", "Fill in all fields.", "OK");
+            await DisplayAlertAsync("Error", "Fill in all fields.", "OK");
             return;
         }
 
         if (password.Length < 8)
         {
-            await DisplayAlert("Error",
+            await DisplayAlertAsync("Error",
                 "Password must have at least 8 characters.", "OK");
             return;
         }
@@ -35,17 +33,16 @@ public partial class RegisterPage : ContentPage
         try
         {
             CreateAccountButton.IsEnabled = false;
-
             await auth.RegisterAsync(name, email, password);
 
-            await DisplayAlert("BIBO LITE",
+            await DisplayAlertAsync("BIBO LITE",
                 "Account created successfully!", "OK");
 
             await Navigation.PopAsync();
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Registration failed", ex.Message, "OK");
+            await DisplayAlertAsync("Registration failed", ex.Message, "OK");
         }
         finally
         {
