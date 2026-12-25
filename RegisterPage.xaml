@@ -6,36 +6,28 @@
     Title="Create Account"
     BackgroundColor="#F2F4F8">
 
-    <VerticalStackLayout Padding="25" Spacing="15"
-                         VerticalOptions="Center">
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15"
+                             VerticalOptions="Center">
 
-        <Label Text="Join BIBO LITE"
-               FontSize="28"
-               FontAttributes="Bold"
-               TextColor="#1877F2"
-               HorizontalOptions="Center" />
+            <Label Text="Join BIBO LITE"
+                   FontSize="28" FontAttributes="Bold"
+                   TextColor="#1877F2"
+                   HorizontalOptions="Center" />
 
-        <Entry x:Name="NameEntry"
-               Placeholder="Full name"
-               BackgroundColor="White"
-               TextColor="Black" />
+            <Entry x:Name="NameEntry" Placeholder="Full name" />
+            <Entry x:Name="EmailEntry"
+                   Placeholder="Email address"
+                   Keyboard="Email" />
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Create password"
+                   IsPassword="True" />
 
-        <Entry x:Name="EmailEntry"
-               Placeholder="Email address"
-               Keyboard="Email"
-               BackgroundColor="White"
-               TextColor="Black" />
-
-        <Entry x:Name="PasswordEntry"
-               Placeholder="Create password"
-               IsPassword="True"
-               BackgroundColor="White"
-               TextColor="Black" />
-
-        <Button Text="CREATE ACCOUNT"
-                BackgroundColor="#42B72A"
-                TextColor="White"
-                Clicked="OnCreateAccountClicked" />
-
-    </VerticalStackLayout>
+            <Button x:Name="CreateAccountButton"
+                    Text="CREATE ACCOUNT"
+                    BackgroundColor="#42B72A"
+                    TextColor="White"
+                    Clicked="OnCreateAccountClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
