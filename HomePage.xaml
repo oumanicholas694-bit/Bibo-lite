@@ -4,35 +4,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="BiboLite.HomePage"
     Title="BIBO LITE"
-    BackgroundColor="#F2F4F8">
-
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="18">
-
-            <Label Text="BIBO LITE"
-                   FontSize="30" FontAttributes="Bold"
-                   TextColor="#1877F2"
-                   HorizontalOptions="Center" />
-
-            <Label Text="Welcome to your social world!"
-                   FontSize="17" TextColor="Black"
-                   HorizontalOptions="Center" />
-
-            <Editor x:Name="PostEntry"
-                    Placeholder="What's on your mind?"
-                    AutoSize="TextChanges" />
-
-            <Button Text="POST"
-                    BackgroundColor="#1877F2"
-                    TextColor="White"
-                    Clicked="OnPostClicked" />
-
-            <Label Text="NEWS FEED"
-                   FontSize="22" FontAttributes="Bold"
-                   TextColor="Black" />
-
-            <VerticalStackLayout x:Name="FeedLayout"
-                                 Spacing="12" />
-        </VerticalStackLayout>
-    </ScrollView>
+    BackgroundColor="#F3F5F9">
+    <Grid x:Name="RootGrid" RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout x:Name="MainLayout" Spacing="0" />
+        </ScrollView>
+        <Grid Grid.Row="1" x:Name="BottomNavigation"
+              BackgroundColor="White" Padding="8,7"
+              ColumnDefinitions="*,*,*,*"
+              HeightRequest="62" />
+    </Grid>
 </ContentPage>
