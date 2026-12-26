@@ -72,6 +72,7 @@ public partial class HomePage : ContentPage
         };
         profile.Clicked += async (_, _) => await DisplayAlertAsync("Profile", "Your profile section will be available here.", "OK");
 
+        Grid.SetColumn(profile, 1);
         return new Grid
         {
             Padding = new Thickness(18, 12),
