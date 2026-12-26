@@ -1,4 +1,3 @@
-
 name: BIBO LITE Build
 
 on:
@@ -25,12 +24,12 @@ jobs:
       - name: Restore
         run: dotnet restore BiboLite.csproj
 
-      - name: Build Android APK
-        run: dotnet publish BiboLite.csproj -f net10.0-android -c Release -p:AndroidPackageFormats=apk
+      - name: Build smaller ARM64 release APK
+        run: dotnet publish BiboLite.csproj -f net10.0-android -c Release -p:AndroidPackageFormats=apk -p:AndroidSupportedAbis=arm64-v8a -p:PublishTrimmed=true -p:AndroidLinkMode=SdkOnly
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BIBO-LITE-APK
+          name: BIBO-LITE-APK-ARM64
           path: "**/*.apk"
           if-no-files-found: error
